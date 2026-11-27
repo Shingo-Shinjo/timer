@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Focus</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="bg-layer"></div>
+    <div class="app-container">
+        <button id="settings-open-btn" class="icon-btn settings-btn" title="設定">⚙</button>
+        <h1>Lumina Focus</h1>
+        <div class="top-section">
+            <div class="timer-display">
+                <svg class="progress-ring" width="200" height="200">
+                    <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.05)" stroke-width="8" fill="transparent" r="90" cx="100" cy="100"/>
+                    <circle class="progress-ring__circle" stroke="#e94560" stroke-width="8" fill="transparent" r="90" cx="100" cy="100" stroke-linecap="round"/>
+                </svg>
+                <div class="timer-text-container">
+                    <div class="time-text">25:00</div>
+                    <div class="set-indicator" id="set-indicator"></div>
+                </div>
+            </div>
+            
+            <div class="settings">
+                <div class="setting-group">
+                    <input type="number" id="work-time" value="25" min="1" max="99">
+                    <span>分</span>
+                </div>
+                <div class="dash"></div>
+                <div class="setting-group">
+                    <input type="number" id="rest-time" value="5" min="1" max="99">
+                    <span>分</span>
+                </div>
+                <div class="dash"></div>
+                <div class="setting-group">
+                    <input type="number" id="sets" value="4" min="1" max="99">
+                    <span>セット</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="start-btn" class="btn primary">スタート</button>
+            <button id="pause-btn" class="btn secondary">一時停止</button>
+        </div>
+
+        <!-- 成長システムUI -->
+        <div class="growth-container">
+            <div class="growth-header">
+                <span id="level-text">Lv. 1</span>
+                <span id="bonus-text" class="hidden">🔥 連続ボーナス x1.1</span>
+            </div>
+            <div class="exp-bar-bg">
+                <div id="exp-bar-fill" class="exp-bar-fill"></div>
+            </div>
+            <div class="exp-text">EXP: <span id="current-exp-text">0</span> / <span id="next-exp-text">600</span></div>
+        </div>
+
+        <!-- スニップ画像表示エリア -->
+        <div id="task-image-container" class="hidden">
+            <span class="snip-label">Before:</span>
+            <img id="start-task-img" src="" alt="Start Task Snip">
+        </div>
+    </div>
+
+    <!-- 設定モーダル -->
+    <div id="settings-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2>デザイン設定</h2>
+            
+            <div class="setting-item">
+                <label>背景画像:</label>
+                <button id="bg-upload-btn" class="btn secondary small-btn">画像を選択</button>
+                <input type="file" id="bg-upload-input" accept="image/*" style="display: none;">
+            </div>
+            
+            <div class="setting-item">
+                <label>背景の透明度:</label>
+                <input type="range" id="bg-opacity-slider" min="0.1" max="1" step="0.05" value="1">
+            </div>
+            
+            <div class="setting-item">
+                <label>タイトルの色:</label>
+                <input type="color" id="title-color-picker" value="#00f2fe">
+            </div>
+            
+            <div class="setting-item">
+                <label>作業時間の色:</label>
+                <input type="color" id="work-color-picker" value="#e94560">
+            </div>
+            
+            <div class="setting-item">
+                <label>休憩時間の色:</label>
+                <input type="color" id="rest-color-picker" value="#4facfe">
+            </div>
+            
+            <div class="modal-actions">
+                <button id="reset-settings-btn" class="btn secondary small-btn" style="border-color:#a0a0b0; color:#a0a0b0;">リセット</button>
+                <button id="settings-close-btn" class="btn primary small-btn">閉じる</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="render.js"></script>
+</body>
+</html>

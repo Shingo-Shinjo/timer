@@ -1,0 +1,23 @@
+# 依存パッケージ（npm install で作り直せる）
+node_modules/
+
+# ビルド結果（exe は100MBを超えるので GitHub に上がらない）
+dist/
+win-unpacked/
+*.exe
+*.blockmap
+*.zip
+*.7z
+
+# build-and-sync.ps1 / GitHub Actions が毎回作るコピー
+www/
+
+# 手元で遊んだときの設定・レベル（個人データ）
+settings.json
+
+# エディタ・OS のゴミ
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+*.log
